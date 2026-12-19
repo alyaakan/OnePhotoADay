@@ -26,20 +26,20 @@ interface EntryDAO {
     fun getAll(): LiveData<List<Entry>>
 
     @Query("SELECT * FROM EntryTable ORDER BY date")
-    fun getAllList(): List<Entry>
+    fun getAllList(): List<Entry>//AI for worker
 
     @Query("SELECT date FROM EntryTable ORDER BY date")
-    fun getAllDates(): List<String>
+    fun getAllDates(): List<String> // AI takvimi doldurmak için
 
     @Query("SELECT * FROM EntryTable WHERE date = :date")
-    fun getEntry(date: String): Entry?
+    fun getEntry(date: String): Entry?// AI takvimi doldurmak için
 
     // used by the swipe gesture in DetailActivity
     @Query("SELECT * FROM EntryTable WHERE date > :date ORDER BY date ASC LIMIT 1")
-    fun getNext(date: String): Entry?
+    fun getNext(date: String): Entry?//AI for swiping photo
 
     @Query("SELECT * FROM EntryTable WHERE date < :date ORDER BY date DESC LIMIT 1")
-    fun getPrevious(date: String): Entry?
+    fun getPrevious(date: String): Entry?//AI for swiping photo
 
     @Query("SELECT COUNT(*) FROM EntryTable")
     fun getCount(): LiveData<Int>

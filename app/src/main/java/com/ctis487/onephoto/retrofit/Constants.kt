@@ -15,10 +15,10 @@ object Constants {
     const val ENTRY = "EntryTable"
     const val POST = "PostTable"
 
-    // Intent extra keys
+    // EXTRA Intent extra keys
     const val EXTRA_DATE = "date"
 
-    // Worker
+    // EXTRA Worker
     const val REMINDER_WORK = "daily_reminder"
     const val CHANNEL_ID = "reminder_channel"
     const val REMINDER_HOUR = 20 // 8 PM

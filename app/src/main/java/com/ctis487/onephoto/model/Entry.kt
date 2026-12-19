@@ -14,8 +14,8 @@ import com.ctis487.onephoto.retrofit.Constants
 @Entity(tableName = Constants.ENTRY)
 data class Entry(
     @PrimaryKey
-    var date: String = "",
-    var photoPath: String = "",
+    var date: String = "",//date is primary key so one photo each day
+    var photoPath: String = "",//galerıden kamerdan alınan fotonun yolu
     var note: String = "",
     var mood: String = "",
     var favourite: Boolean = false

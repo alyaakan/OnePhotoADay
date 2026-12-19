@@ -13,6 +13,7 @@ import com.google.gson.annotations.SerializedName
 // Read-only community / inspiration post (replaces the friends feature)
 @Entity(tableName = Constants.POST)
 data class Post(
+    //order ornegı gıbı
     @PrimaryKey
     @SerializedName("id")
     val id: Int,
