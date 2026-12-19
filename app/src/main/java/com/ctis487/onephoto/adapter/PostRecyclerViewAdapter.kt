@@ -1,11 +1,5 @@
 package com.ctis487.onephoto.adapter
 
-/*
- * COMMUNITY POSTS ADAPTER.
- * Where it comes from: same structure as ProductRecyclerViewAdapter in the WEEK14 RoomRetrofitOrders lecture example,
- * including Picasso.get().load(url).error(...).into(imageView) for the image from the internet.
- */
-
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -15,7 +9,7 @@ import com.ctis487.onephoto.databinding.ItemPostBinding
 import com.ctis487.onephoto.model.Post
 import com.ctis487.onephoto.util.Moods
 import com.squareup.picasso.Picasso
-
+//productrecyclerviewadapter w14 retrofitorders
 class PostRecyclerViewAdapter(
     val context: Context,
     val arr: ArrayList<Post>
@@ -38,7 +32,7 @@ class PostRecyclerViewAdapter(
         holder.bindingItem.tvAuthor.text = selected.author
         holder.bindingItem.tvCaption.text = selected.caption
         holder.bindingItem.tvMood.text = Moods.emoji(selected.mood)
-
+//fit boyut ayarlama ext
         Picasso.get().load(selected.imageUrl)
             .fit().centerCrop()
             .placeholder(R.color.cell_empty)

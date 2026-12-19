@@ -10,7 +10,7 @@ package com.ctis487.onephoto
  *   is the Material version of AlertDialog.Builder).
  * - Small animations use View.animate() from the Android SDK.
  */
-
+//w14
 import android.content.Intent
 import android.os.Bundle
 import android.view.GestureDetector.SimpleOnGestureListener
@@ -26,6 +26,7 @@ import com.ctis487.onephoto.retrofit.Constants
 import com.ctis487.onephoto.util.DateUtil
 import com.ctis487.onephoto.util.ImageStorage
 import com.ctis487.onephoto.util.Moods
+import androidx.appcompat.app.AlertDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.squareup.picasso.Picasso
 import java.io.File
@@ -47,7 +48,7 @@ class DetailActivity : AppCompatActivity() {
 
         binding.toolbar.setNavigationOnClickListener { finish() }
 
-        // GESTURE requirement: swipe left/right = next/previous day, double tap = favourite
+        // gesture swipe left/right = next/previous day, double tap = favourite
         gestureDetector = GestureDetectorCompat(this, PhotoGestureListener())
 
         binding.btnEdit.setOnClickListener {
@@ -57,6 +58,7 @@ class DetailActivity : AppCompatActivity() {
         }
 
         binding.btnDelete.setOnClickListener {
+            //material design hw requirement
             MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.delete_title)
                 .setMessage(R.string.delete_message)
@@ -75,7 +77,7 @@ class DetailActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        // reload (the entry may have been edited in AddEntryActivity)
+        // düzenlemeden dönünce güncel bilgileri yükle ai
         val entry = photoDB.entryDAO().getEntry(currentDate)
         if (entry == null) finish() else showEntry(entry)
     }
@@ -92,7 +94,7 @@ class DetailActivity : AppCompatActivity() {
         Picasso.get().load(File(entry.photoPath)).fit().centerCrop().into(binding.ivPhoto)
     }
 
-    // Send every touch to the gesture detector first, then to the views as normal
+    // gesture işlemi
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
         gestureDetector.onTouchEvent(ev)
         return super.dispatchTouchEvent(ev)

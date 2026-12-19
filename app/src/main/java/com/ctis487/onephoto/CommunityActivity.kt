@@ -21,8 +21,8 @@ import com.ctis487.onephoto.databinding.ActivityCommunityBinding
 import com.ctis487.onephoto.db.PhotoDB
 import com.ctis487.onephoto.model.Post
 import com.ctis487.onephoto.retrofit.DataDownloader
-
-// Replaces the "friends" feature: a read-only inspiration feed that comes from our JSON
+//w14 retrofitorder thirdactivity
+// retrofit ile jsondan görüntüle
 class CommunityActivity : AppCompatActivity() {
     lateinit var binding: ActivityCommunityBinding
     lateinit var photoDB: PhotoDB
@@ -33,13 +33,14 @@ class CommunityActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityCommunityBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        //toolbar ai
         setSupportActionBar(binding.toolbar)
         binding.toolbar.setNavigationOnClickListener { finish() }
 
         photoDB = PhotoDB.getInstance(this)
 
         adapter = PostRecyclerViewAdapter(this, postList)
-        // 2 columns on phones, 3 on tablets (values-sw600dp/integers.xml)
+
         val columns = resources.getInteger(R.integer.post_columns)
         binding.recycler.layoutManager = GridLayoutManager(this, columns)
         binding.recycler.adapter = adapter
@@ -51,7 +52,7 @@ class CommunityActivity : AppCompatActivity() {
             adapter.notifyDataSetChanged()
         }
     }
-
+//menü oluşturma ai
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.menu_community, menu)
         return true
@@ -59,6 +60,7 @@ class CommunityActivity : AppCompatActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == R.id.action_refresh) {
+            //ai enqueue yerine birden fazla activityde kullanmak için
             DataDownloader.download(this) { ok ->
                 val message = if (ok) R.string.download_ok else R.string.download_failed
                 Toast.makeText(this, message, Toast.LENGTH_SHORT).show()

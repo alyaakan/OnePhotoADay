@@ -27,15 +27,14 @@ import com.ctis487.onephoto.retrofit.Constants
 import com.ctis487.onephoto.util.Moods
 import com.squareup.picasso.Picasso
 import java.io.File
-
-// RECYCLERVIEW WITH TWO LAYOUTS requirement:
-// TYPE_PHOTO -> item_day_photo.xml (day that has a photo)
-// TYPE_EMPTY -> item_day_empty.xml (missed day / today without photo / future day / padding)
+//customerrecycleradapter w14 retrofitorders
 class DayRecyclerViewAdapter(
     val context: Context,
     val arr: ArrayList<CalendarDay>
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
+    //recycler view from 2 diff layouts project requirement
+    // 1 -> item_day_photo.xml  , 2. item_day_empty.xml
     companion object {
         const val TYPE_PHOTO = 1
         const val TYPE_EMPTY = 2
@@ -68,7 +67,7 @@ class DayRecyclerViewAdapter(
             holder.bindingItem.tvDay.text = selected.dayNumber.toString()
             holder.bindingItem.tvMood.text = Moods.emoji(entry.mood)
             holder.bindingItem.tvFav.visibility = if (entry.favourite) View.VISIBLE else View.GONE
-
+            //picasso w14 orderrecyclerviewadapter not url from phone retrofitorders
             Picasso.get().load(File(entry.photoPath))
                 .fit().centerCrop()
                 .placeholder(R.color.cell_empty)
@@ -91,6 +90,7 @@ class DayRecyclerViewAdapter(
             card.visibility = View.VISIBLE
             holder.bindingItem.tvDay.text = selected.dayNumber.toString()
             holder.bindingItem.tvPlus.visibility = if (selected.isToday) View.VISIBLE else View.GONE
+            //ai visual diff
             card.strokeWidth = if (selected.isToday)
                 context.resources.getDimensionPixelSize(R.dimen.today_stroke) else 0
             card.alpha = if (selected.isFuture) 0.35f else 1f
