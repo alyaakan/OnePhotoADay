@@ -44,6 +44,7 @@ class AddEntryActivity : AppCompatActivity() {
 
     lateinit var moodChips: List<Chip>
 
+    // EXTRA from android developer for photos
     private val takePicture =
         registerForActivityResult(ActivityResultContracts.TakePicture()) { success ->
             if (success && cameraUri != null) {
@@ -83,7 +84,7 @@ class AddEntryActivity : AppCompatActivity() {
         moodChips = listOf(binding.chipHappy, binding.chipCalm, binding.chipExcited,
                            binding.chipTired, binding.chipSad)
 
-        // editing an existing day
+        // editing an existing day materail design
         existing?.let { entry ->
             binding.etNote.setText(entry.note)
             for (chip in moodChips) chip.isChecked = chip.tag == entry.mood
@@ -96,6 +97,7 @@ class AddEntryActivity : AppCompatActivity() {
         binding.btnSave.setOnClickListener { saveEntry() }
     }
 
+    // Ekran yeniden oluşturulurken kaydetme:
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         pendingUri?.let { outState.putString("pendingUri", it.toString()) }
@@ -115,6 +117,7 @@ class AddEntryActivity : AppCompatActivity() {
         binding.layoutPlaceholder.visibility = View.GONE
     }
 
+    //opencamera
     fun openCamera() {
         val dir = File(cacheDir, "camera")
         if (!dir.exists()) dir.mkdirs()
@@ -136,6 +139,8 @@ class AddEntryActivity : AppCompatActivity() {
         }
 
         var path = oldPath
+
+        //EXTRA upload photo delete old one
         if (pendingUri != null) {
             val newPath = ImageStorage.saveFromUri(this, pendingUri!!, date)
             if (newPath == null) {
@@ -152,6 +157,7 @@ class AddEntryActivity : AppCompatActivity() {
         val entry = Entry(date, path, binding.etNote.text.toString().trim(), mood,
                           existing?.favourite ?: false)
         photoDB.entryDAO().insertEntry(entry)
+        //EXTRA SOUND
         SoundPlayer.play(this, R.raw.shutter)
         Toast.makeText(this, R.string.saved, Toast.LENGTH_SHORT).show()
         finish()
