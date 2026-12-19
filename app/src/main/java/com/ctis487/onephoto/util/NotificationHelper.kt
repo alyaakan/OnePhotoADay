@@ -1,5 +1,11 @@
 package com.ctis487.onephoto.util
 
+/*
+ * Shows the daily reminder notification (used by ReminderWorker).
+ * Where it comes from: Android developer docs "Create a notification" (NotificationChannel for Android 8+,
+ * NotificationCompat.Builder, PendingIntent to open the app, POST_NOTIFICATIONS check for Android 13+).
+ */
+
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager

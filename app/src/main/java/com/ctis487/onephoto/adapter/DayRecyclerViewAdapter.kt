@@ -1,5 +1,15 @@
 package com.ctis487.onephoto.adapter
 
+/*
+ * CALENDAR ADAPTER - "RecyclerView with two layouts" requirement.
+ * Where it comes from:
+ * - Adapter structure (context + ArrayList, inner ViewHolder holding the item's Binding, onCreateViewHolder /
+ *   onBindViewHolder / getItemCount) is the same as CustomerRecyclerViewAdapter in the WEEK14 RoomRetrofitOrders lecture example.
+ * - Two layouts: getItemViewType() returns TYPE_PHOTO or TYPE_EMPTY, and onCreateViewHolder inflates
+ *   item_day_photo.xml or item_day_empty.xml. This multi-view-type technique is from the Android RecyclerView docs.
+ * - Picasso loads the photo file into the ImageView (Picasso is used in the WEEK14 Orders example).
+ */
+
 import android.content.Context
 import android.content.Intent
 import android.view.LayoutInflater

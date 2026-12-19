@@ -1,5 +1,10 @@
 package com.ctis487.onephoto.model
 
+/*
+ * Room entity for one day's photo. @Entity / @PrimaryKey as in the WEEK14 RoomRetrofitOrders lecture example models.
+ * The photo itself is a file in app storage; only its path is saved in the database.
+ */
+
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.ctis487.onephoto.retrofit.Constants

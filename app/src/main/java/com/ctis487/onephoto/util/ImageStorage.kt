@@ -1,5 +1,11 @@
 package com.ctis487.onephoto.util
 
+/*
+ * Saves photos into the app's private storage (filesDir/photos).
+ * Where it comes from: Android developer docs (BitmapFactory for loading a smaller image, ExifInterface to
+ * rotate camera photos that are saved sideways). Not from the lectures.
+ */
+
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory

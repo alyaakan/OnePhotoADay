@@ -1,5 +1,10 @@
 package com.ctis487.onephoto.util
 
+/*
+ * SOUND FILE requirement: plays a file from res/raw with android.media.MediaPlayer
+ * (Android developer docs "MediaPlayer overview"). Used when a photo is saved.
+ */
+
 import android.content.Context
 import android.media.MediaPlayer
 

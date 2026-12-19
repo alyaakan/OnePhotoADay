@@ -1,5 +1,16 @@
 package com.ctis487.onephoto
 
+/*
+ * DETAIL SCREEN for one day.
+ * Where it comes from:
+ * - GESTURE requirement: GestureDetectorCompat + SimpleOnGestureListener, as imported in the WEEK13 Retrofit
+ *   lecture example (JSONParseFromJsonKeeprHost/MainActivity). onFling = swipe to the next/previous day,
+ *   onDoubleTap = mark as favourite. dispatchTouchEvent sends every touch to the detector first.
+ * - Delete confirmation dialog follows the AlertDialog pattern of the WEEK14 examples (MaterialAlertDialogBuilder
+ *   is the Material version of AlertDialog.Builder).
+ * - Small animations use View.animate() from the Android SDK.
+ */
+
 import android.content.Intent
 import android.os.Bundle
 import android.view.GestureDetector.SimpleOnGestureListener

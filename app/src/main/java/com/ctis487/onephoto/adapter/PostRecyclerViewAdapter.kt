@@ -1,5 +1,11 @@
 package com.ctis487.onephoto.adapter
 
+/*
+ * COMMUNITY POSTS ADAPTER.
+ * Where it comes from: same structure as ProductRecyclerViewAdapter in the WEEK14 RoomRetrofitOrders lecture example,
+ * including Picasso.get().load(url).error(...).into(imageView) for the image from the internet.
+ */
+
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup

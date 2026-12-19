@@ -1,5 +1,11 @@
 package com.ctis487.onephoto.worker
 
+/*
+ * WORKER requirement: background work with WorkManager (androidx.work).
+ * Where it comes from: Android developer docs "Getting started with WorkManager" (class extends Worker,
+ * doWork() returns Result.success()). It reads Room and shows a notification if today has no photo.
+ */
+
 import android.content.Context
 import androidx.work.Worker
 import androidx.work.WorkerParameters

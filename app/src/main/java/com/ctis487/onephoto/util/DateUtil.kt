@@ -1,5 +1,9 @@
 package com.ctis487.onephoto.util
 
+/*
+ * Date helpers using java.util.Calendar and SimpleDateFormat (standard Java). Our own code.
+ */
+
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale

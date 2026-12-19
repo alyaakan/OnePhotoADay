@@ -1,5 +1,12 @@
 package com.ctis487.onephoto.db
 
+/*
+ * DAO for the EntryTable (one row per day).
+ * Where it comes from: same annotations as OrderDAO in the WEEK14 RoomRetrofitOrders lecture example
+ * (@Insert(onConflict = REPLACE), @Update, @Delete, @Query returning LiveData or a plain List).
+ * getNext/getPrevious are extra queries used by the swipe gesture in DetailActivity.
+ */
+
 import androidx.lifecycle.LiveData
 import androidx.room.*
 import com.ctis487.onephoto.model.Entry

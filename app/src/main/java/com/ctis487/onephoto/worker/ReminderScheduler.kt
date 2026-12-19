@@ -1,5 +1,11 @@
 package com.ctis487.onephoto.worker
 
+/*
+ * Schedules ReminderWorker once a day at 20:00.
+ * Where it comes from: Android developer docs on WorkManager (PeriodicWorkRequestBuilder, setInitialDelay,
+ * enqueueUniquePeriodicWork with KEEP so it is only scheduled once).
+ */
+
 import android.content.Context
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
