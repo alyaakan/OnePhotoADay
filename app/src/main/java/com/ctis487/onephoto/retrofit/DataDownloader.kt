@@ -7,8 +7,8 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-// Downloads the JSON with Retrofit and saves everything into Room.
-// Used by MainActivity (first launch), BadgesActivity and CommunityActivity.
+// Downloads the JSON with Retrofit and saves the community posts into Room.
+// Used by MainActivity (first launch) and CommunityActivity.
 object DataDownloader {
 
     fun download(context: Context, onFinished: (Boolean) -> Unit) {
@@ -26,8 +26,6 @@ object DataDownloader {
                     return
                 }
                 val db = PhotoDB.getInstance(context)
-                db.badgeDAO().insertAll(data.badges)
-                db.promptDAO().insertAll(data.prompts)
                 db.postDAO().insertAll(data.community)
                 onFinished(true)
             }

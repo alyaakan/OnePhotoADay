@@ -14,7 +14,6 @@ import androidx.recyclerview.widget.GridLayoutManager
 import com.ctis487.onephoto.adapter.DayRecyclerViewAdapter
 import com.ctis487.onephoto.databinding.ActivityMainBinding
 import com.ctis487.onephoto.db.PhotoDB
-import com.ctis487.onephoto.model.Badge
 import com.ctis487.onephoto.model.CalendarDay
 import com.ctis487.onephoto.model.Entry
 import com.ctis487.onephoto.retrofit.Constants
@@ -31,7 +30,6 @@ class MainActivity : AppCompatActivity() {
     lateinit var adapter: DayRecyclerViewAdapter
     val dayList = ArrayList<CalendarDay>()
     var entryMap = HashMap<String, Entry>()
-    var badgeList: List<Badge> = emptyList()
 
     // first day of the month that is shown
     val shownMonth: Calendar = Calendar.getInstance()
@@ -64,7 +62,7 @@ class MainActivity : AppCompatActivity() {
         binding.fabAdd.setOnClickListener {
             val today = DateUtil.today()
             val target = if (entryMap.containsKey(today)) DetailActivity::class.java
-                         else AddEntryActivity::class.java
+            else AddEntryActivity::class.java
             val intent = Intent(this, target)
             intent.putExtra(Constants.EXTRA_DATE, today)
             startActivity(intent)
@@ -77,13 +75,9 @@ class MainActivity : AppCompatActivity() {
             buildMonth()
             updateStreak()
         }
-        photoDB.badgeDAO().getAll().observe(this) { badges ->
-            badgeList = badges
-            updateStreak()
-        }
 
-        // First launch: download badges / prompts / community posts from jsonkeeper
-        if (photoDB.badgeDAO().getCount() == 0) {
+        // First launch: download the community posts from jsonkeeper
+        if (photoDB.postDAO().getCount() == 0) {
             DataDownloader.download(this) { }
         }
 
@@ -117,10 +111,10 @@ class MainActivity : AppCompatActivity() {
         val now = Calendar.getInstance()
         binding.btnNextMonth.isEnabled =
             shownMonth.get(Calendar.YEAR) * 12 + shownMonth.get(Calendar.MONTH) <
-            now.get(Calendar.YEAR) * 12 + now.get(Calendar.MONTH)
+                    now.get(Calendar.YEAR) * 12 + now.get(Calendar.MONTH)
 
         binding.tvStatus.text = if (entryMap.isEmpty()) getString(R.string.no_photos)
-                                else getString(R.string.photo_count, entryMap.size)
+        else getString(R.string.photo_count, entryMap.size)
         adapter.notifyDataSetChanged()
     }
 
@@ -130,11 +124,7 @@ class MainActivity : AppCompatActivity() {
         val best = StreakHelper.bestStreak(dates)
 
         binding.tvStreak.text = resources.getQuantityString(R.plurals.days, current, current)
-        val next = StreakHelper.nextBadge(badgeList, best)
-        binding.tvBest.text = if (next == null)
-            getString(R.string.best_streak, best)
-        else
-            getString(R.string.best_and_next, best, next.icon + " " + next.title, next.targetStreak)
+        binding.tvBest.text = getString(R.string.best_streak, best)
 
         // Lottie flame: animate only while there is an active streak
         if (current > 0) {
@@ -172,7 +162,6 @@ class MainActivity : AppCompatActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.action_badges -> startActivity(Intent(this, BadgesActivity::class.java))
             R.id.action_community -> startActivity(Intent(this, CommunityActivity::class.java))
             else -> return super.onOptionsItemSelected(item)
         }

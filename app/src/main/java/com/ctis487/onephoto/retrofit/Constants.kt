@@ -5,12 +5,10 @@ object Constants {
 
     // TODO: paste jsonkeeper/onephoto.json into https://jsonkeeper.com, press Save,
     // and put the code from the link here (for https://jsonkeeper.com/b/ABCD use "b/ABCD").
-    const val JSON_PATH = "b/2UMQH"
+    const val JSON_PATH = "b/REPLACE_ME"
 
     const val DbNAME = "PhotoDB"
     const val ENTRY = "EntryTable"
-    const val BADGE = "BadgeTable"
-    const val PROMPT = "PromptTable"
     const val POST = "PostTable"
 
     // Intent extra keys

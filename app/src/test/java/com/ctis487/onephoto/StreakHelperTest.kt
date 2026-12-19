@@ -1,6 +1,5 @@
 package com.ctis487.onephoto
 
-import com.ctis487.onephoto.model.Badge
 import com.ctis487.onephoto.util.DateUtil
 import com.ctis487.onephoto.util.StreakHelper
 import org.junit.Assert.*

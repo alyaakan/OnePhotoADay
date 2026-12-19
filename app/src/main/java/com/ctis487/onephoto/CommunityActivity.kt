@@ -12,7 +12,6 @@ import com.ctis487.onephoto.databinding.ActivityCommunityBinding
 import com.ctis487.onephoto.db.PhotoDB
 import com.ctis487.onephoto.model.Post
 import com.ctis487.onephoto.retrofit.DataDownloader
-import java.util.Calendar
 
 // Replaces the "friends" feature: a read-only inspiration feed that comes from our JSON
 class CommunityActivity : AppCompatActivity() {
@@ -36,24 +35,11 @@ class CommunityActivity : AppCompatActivity() {
         binding.recycler.layoutManager = GridLayoutManager(this, columns)
         binding.recycler.adapter = adapter
 
-        showPrompt()
-
         photoDB.postDAO().getAll().observe(this) { posts ->
             postList.clear()
             postList.addAll(posts)
             binding.layoutEmpty.visibility = if (posts.isEmpty()) View.VISIBLE else View.GONE
             adapter.notifyDataSetChanged()
-        }
-    }
-
-    fun showPrompt() {
-        val prompts = photoDB.promptDAO().getAllList()
-        if (prompts.isEmpty()) {
-            binding.cardPrompt.visibility = View.GONE
-        } else {
-            binding.cardPrompt.visibility = View.VISIBLE
-            val dayOfYear = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
-            binding.tvPrompt.text = prompts[dayOfYear % prompts.size].text
         }
     }
 
@@ -67,7 +53,6 @@ class CommunityActivity : AppCompatActivity() {
             DataDownloader.download(this) { ok ->
                 val message = if (ok) R.string.download_ok else R.string.download_failed
                 Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
-                showPrompt()
             }
             return true
         }

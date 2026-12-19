@@ -1,7 +1,5 @@
 package com.ctis487.onephoto.util
 
-import com.ctis487.onephoto.model.Badge
-
 object StreakHelper {
 
     // Number of days in a row that have a photo, ending today.
@@ -30,12 +28,4 @@ object StreakHelper {
         }
         return best
     }
-
-    // Badges whose target is between the old best streak and the new one = just earned
-    fun newlyEarned(badges: List<Badge>, oldBest: Int, newBest: Int): List<Badge> =
-        badges.filter { it.targetStreak in (oldBest + 1)..newBest }
-
-    // Next badge the user is working towards (or null if all earned)
-    fun nextBadge(badges: List<Badge>, best: Int): Badge? =
-        badges.sortedBy { it.targetStreak }.firstOrNull { it.targetStreak > best }
 }

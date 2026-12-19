@@ -11,4 +11,7 @@ interface PostDAO {
 
     @Query("SELECT * FROM PostTable ORDER BY id")
     fun getAll(): LiveData<List<Post>>
+
+    @Query("SELECT COUNT(*) FROM PostTable")
+    fun getCount(): Int
 }
