@@ -1,6 +1,6 @@
 package com.ctis487.onephoto.util
 
-/*
+/* BUNA DA Bİ DAHA BAKALIM ÇIKARABİİLRİZ
  * Shows the daily reminder notification (used by ReminderWorker).
  * Where it comes from: Android developer docs "Create a notification" (NotificationChannel for Android 8+,
  * NotificationCompat.Builder, PendingIntent to open the app, POST_NOTIFICATIONS check for Android 13+).
@@ -22,7 +22,7 @@ import com.ctis487.onephoto.R
 import com.ctis487.onephoto.retrofit.Constants
 
 object NotificationHelper {
-
+    //every notification has to belong to a channel
     fun createChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(

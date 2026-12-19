@@ -7,6 +7,8 @@ package com.ctis487.onephoto.util
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
+//AI, app her günün fotosunu Room'a kaydediyor, date'i primary key alarak
+//bize ne sağlıyors -> one day can only have one row (tek fotopraf güne özelliği)
 
 // All dates are stored as "yyyy-MM-dd" strings, so they sort correctly in SQL.
 object DateUtil {

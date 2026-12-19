@@ -1,6 +1,6 @@
 package com.ctis487.onephoto.util
 
-/*
+/* AI -mantık basit biz yaptık deriz
  * Mood keys and emojis shown on chips and calendar cells. Our own code.
  */
 
