@@ -1,16 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
     <!-- phone sizes (tablet sizes are in values-sw600dp) -->
+
     <dimen name="screen_padding">16dp</dimen>
+
     <dimen name="card_radius">20dp</dimen>
+
     <dimen name="cell_radius">12dp</dimen>
+
     <dimen name="cell_margin">3dp</dimen>
+
     <dimen name="cell_text">13sp</dimen>
+
     <dimen name="today_stroke">2dp</dimen>
+
     <dimen name="streak_number">30sp</dimen>
+
     <dimen name="flame_size">72dp</dimen>
+
     <dimen name="preview_height">320dp</dimen>
+
     <dimen name="detail_photo_height">420dp</dimen>
-    <dimen name="badge_icon_size">56dp</dimen>
+
     <dimen name="max_content_width">600dp</dimen>
 </resources>

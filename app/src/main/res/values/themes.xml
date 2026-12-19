@@ -1,56 +1,99 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Base.Theme.OnePhoto" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/coral</item>
+
+    <style name="Base.Theme.OnePhoto" parent="Theme.Material3.Light.NoActionBar">
+
+        <item name="colorPrimary">@color/purple</item>
+
         <item name="colorOnPrimary">@color/white</item>
+
         <item name="colorPrimaryContainer">@color/coral_light</item>
+
         <item name="colorOnPrimaryContainer">@color/ink</item>
-        <item name="colorSecondary">@color/navy</item>
+
+        <item name="colorSecondary">@color/orange</item>
+
         <item name="colorOnSecondary">@color/white</item>
+
         <item name="colorSecondaryContainer">@color/navy_light</item>
+
+        <item name="colorTertiary">@color/gold</item>
+
         <item name="colorOnSecondaryContainer">@color/ink</item>
+
         <item name="colorSurface">@color/surface</item>
+
         <item name="colorOnSurface">@color/ink</item>
+
         <item name="colorOnSurfaceVariant">@color/ink_soft</item>
+
         <item name="android:colorBackground">@color/cream</item>
+
         <item name="android:windowBackground">@color/cream</item>
+
         <item name="android:statusBarColor">@color/cream</item>
+
         <item name="android:navigationBarColor">@color/cream</item>
-        <item name="android:windowLightStatusBar">@bool/light_bars</item>
-        <item name="android:windowLightNavigationBar">@bool/light_bars</item>
+
+        <item name="android:windowLightStatusBar">true</item>
+
+        <item name="android:windowLightNavigationBar">true</item>
+
         <item name="materialCardViewStyle">@style/Widget.OnePhoto.Card</item>
+
     </style>
 
     <style name="Theme.OnePhoto" parent="Base.Theme.OnePhoto" />
 
     <style name="Widget.OnePhoto.Card" parent="Widget.Material3.CardView.Elevated">
+
         <item name="cardCornerRadius">@dimen/card_radius</item>
+
         <item name="cardBackgroundColor">@color/surface</item>
-        <item name="strokeColor">@color/coral</item>
+
+        <item name="strokeColor">@color/purple</item>
+
     </style>
 
     <style name="TextAppearance.OnePhoto.Title" parent="TextAppearance.Material3.TitleLarge">
+
         <item name="android:textStyle">bold</item>
+
         <item name="android:textColor">@color/ink</item>
+
     </style>
 
     <style name="TextAppearance.OnePhoto.Label" parent="TextAppearance.Material3.LabelMedium">
+
         <item name="android:textColor">@color/ink_soft</item>
+
         <item name="android:letterSpacing">0.1</item>
+
         <item name="android:textAllCaps">true</item>
+
     </style>
 
     <style name="Widget.OnePhoto.MoodChip" parent="Widget.Material3.Chip.Filter">
+
         <item name="chipBackgroundColor">@color/chip_background</item>
+
     </style>
 
     <style name="WeekdayLabel">
+
         <item name="android:layout_width">0dp</item>
+
         <item name="android:layout_height">wrap_content</item>
+
         <item name="android:layout_weight">1</item>
+
         <item name="android:gravity">center</item>
+
         <item name="android:textColor">@color/ink_soft</item>
+
         <item name="android:textSize">12sp</item>
+
         <item name="android:textStyle">bold</item>
+
     </style>
 </resources>

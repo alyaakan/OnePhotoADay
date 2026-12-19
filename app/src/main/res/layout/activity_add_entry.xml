@@ -1,235 +1,329 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
+
     xmlns:android="http://schemas.android.com/apk/res/android"
+
     xmlns:app="http://schemas.android.com/apk/res-auto"
+
     xmlns:tools="http://schemas.android.com/tools"
+
     android:layout_width="match_parent"
+
     android:layout_height="match_parent"
+
     android:fitsSystemWindows="true"
+
     android:orientation="vertical">
 
     <com.google.android.material.appbar.MaterialToolbar
+
         android:id="@+id/toolbar"
+
         android:layout_width="match_parent"
+
         android:layout_height="?attr/actionBarSize"
+
         app:navigationIcon="@drawable/ic_back"
+
         app:titleTextAppearance="@style/TextAppearance.OnePhoto.Title"
+
         tools:title="Today's photo"/>
 
     <androidx.core.widget.NestedScrollView
+
         android:layout_width="match_parent"
+
         android:layout_height="0dp"
+
         android:layout_weight="1">
 
         <LinearLayout
+
             android:layout_width="match_parent"
+
             android:layout_height="wrap_content"
+
             android:orientation="vertical"
+
             android:padding="@dimen/screen_padding">
 
             <TextView
+
                 android:id="@+id/tvDate"
+
                 android:layout_width="wrap_content"
+
                 android:layout_height="wrap_content"
+
                 android:textAppearance="@style/TextAppearance.OnePhoto.Label"
+
                 tools:text="Saturday, 19 December 2026"/>
 
-            <!-- photo idea from the JSON -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardPrompt"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                app:cardBackgroundColor="?attr/colorSecondaryContainer"
-                app:cardElevation="0dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="14dp">
-
-                    <ImageView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_lightbulb"
-                        app:tint="@color/gold"/>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/photo_idea"
-                            android:textAppearance="@style/TextAppearance.OnePhoto.Label"/>
-
-                        <TextView
-                            android:id="@+id/tvPrompt"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textColor="?attr/colorOnSurface"
-                            android:textSize="15sp"
-                            tools:text="Something that made you smile today"/>
-                    </LinearLayout>
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
             <!-- photo preview -->
+
             <com.google.android.material.card.MaterialCardView
+
                 android:layout_width="match_parent"
+
                 android:layout_height="@dimen/preview_height"
+
                 android:layout_marginTop="16dp"
+
                 app:cardBackgroundColor="@color/cell_empty"
+
                 app:cardElevation="0dp">
 
                 <ImageView
+
                     android:id="@+id/ivPreview"
+
                     android:layout_width="match_parent"
+
                     android:layout_height="match_parent"
+
                     android:contentDescription="@string/todays_photo"
+
                     android:scaleType="centerCrop"/>
 
                 <LinearLayout
+
                     android:id="@+id/layoutPlaceholder"
+
                     android:layout_width="match_parent"
+
                     android:layout_height="match_parent"
+
                     android:gravity="center"
+
                     android:orientation="vertical"
+
                     android:padding="24dp">
 
                     <ImageView
+
                         android:layout_width="64dp"
+
                         android:layout_height="64dp"
+
                         android:contentDescription="@null"
+
                         android:src="@drawable/ic_camera"
-                        app:tint="@color/coral"/>
+
+                        app:tint="@color/purple"/>
 
                     <TextView
+
                         android:layout_width="wrap_content"
+
                         android:layout_height="wrap_content"
+
                         android:layout_marginTop="8dp"
+
                         android:gravity="center"
+
                         android:text="@string/tap_to_add"
+
                         android:textColor="?attr/colorOnSurfaceVariant"/>
+
                 </LinearLayout>
+
             </com.google.android.material.card.MaterialCardView>
 
             <LinearLayout
+
                 android:layout_width="match_parent"
+
                 android:layout_height="wrap_content"
+
                 android:layout_marginTop="12dp"
+
                 android:orientation="horizontal">
 
                 <com.google.android.material.button.MaterialButton
+
                     android:id="@+id/btnCamera"
+
                     android:layout_width="0dp"
+
                     android:layout_height="wrap_content"
+
                     android:layout_marginEnd="6dp"
+
                     android:layout_weight="1"
+
                     android:text="@string/camera"
+
                     app:icon="@drawable/ic_camera"/>
 
                 <com.google.android.material.button.MaterialButton
+
                     android:id="@+id/btnGallery"
+
                     style="@style/Widget.Material3.Button.OutlinedButton"
+
                     android:layout_width="0dp"
+
                     android:layout_height="wrap_content"
+
                     android:layout_marginStart="6dp"
+
                     android:layout_weight="1"
+
                     android:text="@string/gallery"
+
                     app:icon="@drawable/ic_image"/>
+
             </LinearLayout>
 
             <TextView
+
                 android:layout_width="wrap_content"
+
                 android:layout_height="wrap_content"
+
                 android:layout_marginTop="20dp"
+
                 android:text="@string/how_feel"
+
                 android:textAppearance="@style/TextAppearance.OnePhoto.Label"/>
 
             <!-- Material ChipGroup for the mood (tag = value saved in Room) -->
+
             <com.google.android.material.chip.ChipGroup
+
                 android:id="@+id/chipGroupMood"
+
                 android:layout_width="match_parent"
+
                 android:layout_height="wrap_content"
+
                 android:layout_marginTop="6dp"
+
                 app:singleSelection="true">
 
                 <com.google.android.material.chip.Chip
+
                     android:id="@+id/chipHappy"
+
                     style="@style/Widget.OnePhoto.MoodChip"
+
                     android:layout_width="wrap_content"
+
                     android:layout_height="wrap_content"
+
                     android:tag="happy"
+
                     android:text="@string/mood_happy"/>
 
                 <com.google.android.material.chip.Chip
+
                     android:id="@+id/chipCalm"
+
                     style="@style/Widget.OnePhoto.MoodChip"
+
                     android:layout_width="wrap_content"
+
                     android:layout_height="wrap_content"
+
                     android:tag="calm"
+
                     android:text="@string/mood_calm"/>
 
                 <com.google.android.material.chip.Chip
+
                     android:id="@+id/chipExcited"
+
                     style="@style/Widget.OnePhoto.MoodChip"
+
                     android:layout_width="wrap_content"
+
                     android:layout_height="wrap_content"
+
                     android:tag="excited"
+
                     android:text="@string/mood_excited"/>
 
                 <com.google.android.material.chip.Chip
+
                     android:id="@+id/chipTired"
+
                     style="@style/Widget.OnePhoto.MoodChip"
+
                     android:layout_width="wrap_content"
+
                     android:layout_height="wrap_content"
+
                     android:tag="tired"
+
                     android:text="@string/mood_tired"/>
 
                 <com.google.android.material.chip.Chip
+
                     android:id="@+id/chipSad"
+
                     style="@style/Widget.OnePhoto.MoodChip"
+
                     android:layout_width="wrap_content"
+
                     android:layout_height="wrap_content"
+
                     android:tag="sad"
+
                     android:text="@string/mood_sad"/>
+
             </com.google.android.material.chip.ChipGroup>
 
             <com.google.android.material.textfield.TextInputLayout
+
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+
                 android:layout_width="match_parent"
+
                 android:layout_height="wrap_content"
+
                 android:layout_marginTop="16dp"
+
                 android:hint="@string/note_hint"
+
                 app:counterEnabled="true"
+
                 app:counterMaxLength="200">
 
                 <com.google.android.material.textfield.TextInputEditText
+
                     android:id="@+id/etNote"
+
                     android:layout_width="match_parent"
+
                     android:layout_height="wrap_content"
+
                     android:gravity="top"
+
                     android:inputType="textMultiLine|textCapSentences"
+
                     android:maxLength="200"
+
                     android:minLines="3"/>
+
             </com.google.android.material.textfield.TextInputLayout>
+
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
 
     <com.google.android.material.button.MaterialButton
+
         android:id="@+id/btnSave"
+
         android:layout_width="match_parent"
+
         android:layout_height="60dp"
+
         android:layout_margin="@dimen/screen_padding"
+
         android:text="@string/save"
+
         android:textSize="16sp"
+
         app:cornerRadius="18dp"/>
 </LinearLayout>

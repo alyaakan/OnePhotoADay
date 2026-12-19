@@ -1,15 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
     <!-- tablets -->
+
     <dimen name="screen_padding">32dp</dimen>
+
     <dimen name="card_radius">28dp</dimen>
+
     <dimen name="cell_radius">16dp</dimen>
+
     <dimen name="cell_margin">6dp</dimen>
+
     <dimen name="cell_text">18sp</dimen>
+
     <dimen name="today_stroke">3dp</dimen>
+
     <dimen name="streak_number">40sp</dimen>
+
     <dimen name="flame_size">110dp</dimen>
+
     <dimen name="preview_height">480dp</dimen>
+
     <dimen name="detail_photo_height">620dp</dimen>
-    <dimen name="badge_icon_size">72dp</dimen>
 </resources>
