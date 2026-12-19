@@ -1,19 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- "Golden hour" palette -->
-    <color name="coral">#E8664A</color>
-    <color name="coral_dark">#C24E35</color>
-    <color name="coral_light">#FFDAD2</color>
-    <color name="navy">#2F4B6E</color>
-    <color name="navy_light">#D6E3F5</color>
-    <color name="cream">#FFF8F3</color>
+
+    <!-- Palette: https://colorhunt.co/palette/3300728c0dceec5f0af3b33e -->
+
+    <!-- The old names are kept so the layouts do not need to change -->
+
+    <color name="coral">#8C0DCE</color>          <!-- main colour: violet -->
+
+    <color name="coral_dark">#330072</color>     <!-- dark purple -->
+
+    <color name="coral_light">#EEDDFA</color>    <!-- light violet (selected chips, circles) -->
+
+    <color name="navy">#EC5F0A</color>           <!-- second colour: orange -->
+
+    <color name="navy_light">#FDF0D5</color>     <!-- light gold (info cards) -->
+
+    <color name="gold">#F3B33E</color>           <!-- gold -->
+
+    <!-- new names used by the header gradient and the button -->
+
+    <color name="purple_dark">#330072</color>
+
+    <color name="purple">#8C0DCE</color>
+
+    <color name="orange">#EC5F0A</color>
+
+    <color name="cream">#FBF8FE</color>          <!-- screen background -->
+
     <color name="surface">#FFFFFF</color>
-    <color name="ink">#2B211E</color>
-    <color name="ink_soft">#6E5F5A</color>
-    <color name="cell_empty">#F3E7E1</color>
-    <color name="gold">#F5B841</color>
+
+    <color name="ink">#1F0F38</color>            <!-- main text -->
+
+    <color name="ink_soft">#64587A</color>       <!-- secondary text -->
+
+    <color name="cell_empty">#EFE7F7</color>     <!-- empty calendar days -->
+
     <color name="white">#FFFFFF</color>
+
     <color name="black">#000000</color>
+
     <color name="scrim">#66000000</color>
-    <color name="ic_launcher_background">#E8664A</color>
+
+    <color name="ic_launcher_background">#F4EFDF</color>
 </resources>
