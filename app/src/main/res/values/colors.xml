@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "Golden hour" palette -->
+    <color name="coral">#E8664A</color>
+    <color name="coral_dark">#C24E35</color>
+    <color name="coral_light">#FFDAD2</color>
+    <color name="navy">#2F4B6E</color>
+    <color name="navy_light">#D6E3F5</color>
+    <color name="cream">#FFF8F3</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="ink">#2B211E</color>
+    <color name="ink_soft">#6E5F5A</color>
+    <color name="cell_empty">#F3E7E1</color>
+    <color name="gold">#F5B841</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="scrim">#66000000</color>
+    <color name="ic_launcher_background">#E8664A</color>
+</resources>

@@ -1,0 +1,32 @@
+{
+  "badges": [
+    { "id": 1, "title": "First Snap", "description": "Save your very first photo", "targetStreak": 1, "icon": "📸" },
+    { "id": 2, "title": "Warming Up", "description": "Take a photo 3 days in a row", "targetStreak": 3, "icon": "🌱" },
+    { "id": 3, "title": "Week Warrior", "description": "Take a photo 7 days in a row", "targetStreak": 7, "icon": "🔥" },
+    { "id": 4, "title": "Two Weeks Strong", "description": "Keep a 14-day streak", "targetStreak": 14, "icon": "💪" },
+    { "id": 5, "title": "Monthly Memories", "description": "A full month of daily photos", "targetStreak": 30, "icon": "🗓️" },
+    { "id": 6, "title": "Hundred Days", "description": "100 days in a row. Legendary!", "targetStreak": 100, "icon": "🏆" }
+  ],
+  "prompts": [
+    { "id": 1, "text": "Something that made you smile today" },
+    { "id": 2, "text": "The view from your window" },
+    { "id": 3, "text": "Your favourite drink of the day" },
+    { "id": 4, "text": "A colour that stood out to you" },
+    { "id": 5, "text": "Your study or work desk right now" },
+    { "id": 6, "text": "Someone (or something) you are thankful for" },
+    { "id": 7, "text": "Shadows and light" },
+    { "id": 8, "text": "Your shoes and where they took you" },
+    { "id": 9, "text": "The sky at sunset" },
+    { "id": 10, "text": "Something small you usually ignore" }
+  ],
+  "community": [
+    { "id": 1, "author": "@deniz", "caption": "Sunset walk by the sea", "mood": "calm", "imageUrl": "https://picsum.photos/id/1015/600/600" },
+    { "id": 2, "author": "@elif", "caption": "Coffee before the exam", "mood": "tired", "imageUrl": "https://picsum.photos/id/1060/600/600" },
+    { "id": 3, "author": "@can", "caption": "Weekend hike, finally!", "mood": "excited", "imageUrl": "https://picsum.photos/id/1018/600/600" },
+    { "id": 4, "author": "@zeynep", "caption": "My study corner today", "mood": "happy", "imageUrl": "https://picsum.photos/id/180/600/600" },
+    { "id": 5, "author": "@mert", "caption": "Rainy streets", "mood": "sad", "imageUrl": "https://picsum.photos/id/1011/600/600" },
+    { "id": 6, "author": "@ayse", "caption": "New plant in the house", "mood": "happy", "imageUrl": "https://picsum.photos/id/106/600/600" },
+    { "id": 7, "author": "@emre", "caption": "Late night city lights", "mood": "calm", "imageUrl": "https://picsum.photos/id/1067/600/600" },
+    { "id": 8, "author": "@selin", "caption": "Breakfast with friends", "mood": "excited", "imageUrl": "https://picsum.photos/id/292/600/600" }
+  ]
+}

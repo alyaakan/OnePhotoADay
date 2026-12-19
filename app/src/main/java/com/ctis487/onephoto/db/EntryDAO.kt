@@ -1,0 +1,39 @@
+package com.ctis487.onephoto.db
+
+import androidx.lifecycle.LiveData
+import androidx.room.*
+import com.ctis487.onephoto.model.Entry
+
+@Dao
+interface EntryDAO {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    fun insertEntry(entry: Entry)
+
+    @Update
+    fun updateEntry(entry: Entry): Int
+
+    @Delete
+    fun delEntry(entry: Entry): Int
+
+    @Query("SELECT * FROM EntryTable ORDER BY date")
+    fun getAll(): LiveData<List<Entry>>
+
+    @Query("SELECT * FROM EntryTable ORDER BY date")
+    fun getAllList(): List<Entry>
+
+    @Query("SELECT date FROM EntryTable ORDER BY date")
+    fun getAllDates(): List<String>
+
+    @Query("SELECT * FROM EntryTable WHERE date = :date")
+    fun getEntry(date: String): Entry?
+
+    // used by the swipe gesture in DetailActivity
+    @Query("SELECT * FROM EntryTable WHERE date > :date ORDER BY date ASC LIMIT 1")
+    fun getNext(date: String): Entry?
+
+    @Query("SELECT * FROM EntryTable WHERE date < :date ORDER BY date DESC LIMIT 1")
+    fun getPrevious(date: String): Entry?
+
+    @Query("SELECT COUNT(*) FROM EntryTable")
+    fun getCount(): LiveData<Int>
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cream">#1D1716</color>
+    <color name="surface">#2A2220</color>
+    <color name="ink">#F5EDEA</color>
+    <color name="ink_soft">#C9B8B2</color>
+    <color name="cell_empty">#3A302D</color>
+    <color name="coral_light">#5A2C21</color>
+    <color name="navy_light">#24364F</color>
+</resources>

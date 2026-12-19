@@ -1,0 +1,88 @@
+<resources>
+    <string name="app_name">One Photo a Day</string>
+
+    <!-- main -->
+    <string name="current_streak">Current streak</string>
+    <string name="best_streak">Best streak: %1$d days · all badges earned!</string>
+    <string name="best_and_next">Best: %1$d days · Next: %2$s (%3$d)</string>
+    <string name="no_photos">Your timeline is empty. Take your first photo today!</string>
+    <string name="photo_count">%1$d days captured so far</string>
+    <string name="add_today">Today\'s photo</string>
+    <string name="view_today">View today</string>
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="future_day">You can\'t add a photo for a future day</string>
+    <string name="badges">Badges</string>
+    <string name="community">Community</string>
+    <plurals name="days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <string name="mon">M</string>
+    <string name="tue">T</string>
+    <string name="wed">W</string>
+    <string name="thu">T</string>
+    <string name="fri">F</string>
+    <string name="sat">S</string>
+    <string name="sun">S</string>
+
+    <!-- add entry -->
+    <string name="todays_photo">Today\'s photo</string>
+    <string name="add_photo">Add photo</string>
+    <string name="photo_idea">Photo idea of the day</string>
+    <string name="tap_to_add">Take a photo or choose one from your gallery</string>
+    <string name="camera">Camera</string>
+    <string name="gallery">Gallery</string>
+    <string name="how_feel">How did today feel?</string>
+    <string name="mood_happy">😊 Happy</string>
+    <string name="mood_calm">😌 Calm</string>
+    <string name="mood_excited">🤩 Excited</string>
+    <string name="mood_tired">😴 Tired</string>
+    <string name="mood_sad">😢 Sad</string>
+    <string name="note_hint">Write a short note about your day</string>
+    <string name="save">Save to my timeline</string>
+    <string name="save_changes">Save changes</string>
+    <string name="saved">Saved to your timeline</string>
+    <string name="photo_needed">Add a photo first</string>
+    <string name="photo_error">Could not read this photo</string>
+    <string name="no_camera">No camera app found on this device</string>
+    <string name="new_badge">New badge unlocked!</string>
+    <string name="awesome">Awesome</string>
+
+    <!-- detail -->
+    <string name="today">Today</string>
+    <string name="no_note">No note for this day.</string>
+    <string name="gesture_hint">Swipe ← → to browse days · double-tap to ❤</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete_title">Delete this day?</string>
+    <string name="delete_message">The photo and note will be removed from your timeline.</string>
+    <string name="no_newer">This is your newest photo</string>
+    <string name="no_older">This is your oldest photo</string>
+    <string name="favourite">Favourite</string>
+    <string name="note">Note</string>
+    <string name="mood">Mood</string>
+
+    <!-- badges -->
+    <string name="your_best">Your best streak</string>
+    <string name="download">Update badges</string>
+    <string name="download_ok">Content updated</string>
+    <string name="download_failed">Download failed. Check your internet connection.</string>
+    <string name="badges_earned">%1$d of %2$d badges earned</string>
+    <string name="badge_progress">%1$d / %2$d days</string>
+    <string name="earned">Earned</string>
+    <string name="no_badges">No badges yet. Tap \"Update badges\" to download them.</string>
+
+    <!-- community -->
+    <string name="refresh">Refresh</string>
+    <string name="community_subtitle">Daily ideas and photos from other One Photo a Day users</string>
+    <string name="no_posts">Nothing here yet. Tap refresh to load the community feed.</string>
+
+    <!-- notification -->
+    <string name="channel_name">Daily reminder</string>
+    <string name="channel_description">Reminds you to take your photo of the day</string>
+    <string name="reminder_title">Don\'t forget today\'s photo 📷</string>
+    <string name="reminder_text">Capture one moment from your day.</string>
+    <string name="reminder_text_streak">Keep your %1$d-day streak alive!</string>
+</resources>
